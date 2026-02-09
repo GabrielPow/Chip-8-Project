@@ -36,6 +36,13 @@
 *.exe
 *.out
 *.app
+*.bat
 
 # debug information files
 *.dwo
+
+# Folders
+/include/
+/lib/
+/testroms/
+.vscode
