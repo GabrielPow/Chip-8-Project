@@ -59,6 +59,7 @@ This project was built with reference to several excellent resources:
 - **[How to write an emulator: Chip-8 interpreter](https://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/)** by Laurence Miller - A comprehensive guide to the CHIP-8 architecture and instruction set
 - **[Building a Chip-8 Emulator](https://austinmorlan.com/posts/chip8_emulator/)** by Austin Morlan - Detailed implementation walkthrough with excellent explanations
 - **[Timendus Chip-8 Test Suite](https://github.com/Timendus/chip8-test-suite/tree/main)** - ROM files and test cases for validating emulator behavior
+- **[CHIP-8 Variant Opcode Table](https://chip8.gulrak.net/#quirk5)** - CHIP-8 Opcode Variant Table
 
 ## Implementation Notes
 

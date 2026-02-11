@@ -135,31 +135,49 @@ void ADD_Vx_Vy(chip8 &chip, uint16_t opcode) {
     // 8xy4
     // Set Vx = Vx + Vy, set VF = 1 if Carry
 
+    //uint16_t sum = chip.registers[Vx(opcode)] + chip.registers[Vy(opcode)];
+
+    //if (sum > 255) {
+    //    chip.registers[0xF] = 1;
+    //} else {
+    //    chip.registers[0xF] = 0;
+    //}
+
+    //chip.registers[Vx(opcode)] = sum & 0xFF;
+
+    //chip.pc += 2;
+
     uint16_t sum = chip.registers[Vx(opcode)] + chip.registers[Vy(opcode)];
 
-    if (sum > 255) {
-        chip.registers[0xF] = 1;
-    } else {
+    if(chip.registers[Vy(opcode)] > (0xFF - sum))
+        chip.registers[0xF] = 1; //carry
+    else
         chip.registers[0xF] = 0;
-    }
-
-    chip.registers[Vx(opcode)] = sum & 0xFF;
-
     chip.pc += 2;
-
+    
+    
+    if (Vx(opcode) != 0xF) {
+        chip.registers[Vx(opcode)] = sum;
+    } 
 }
 
 void SUB_Vx_Vy(chip8 &chip, uint16_t opcode) {
     // 8xy5
     // Set Vx = Vx - Vy, set VF = NOT burrow
-    
-    if (chip.registers[Vx(opcode)] > chip.registers[Vy(opcode)]) {
-        chip.registers[0xF] = 1;
-    } else {
+    uint8_t y = chip.registers[Vy(opcode)];
+    uint8_t x = chip.registers[Vx(opcode)];
+
+    if (y > x ) {
         chip.registers[0xF] = 0;
+    } else {
+        chip.registers[0xF] = 1;
     }
 
-    chip.registers[Vx(opcode)] = chip.registers[Vx(opcode)] - chip.registers[Vy(opcode)];
+    uint8_t sum = x - y;
+
+    if (Vx(opcode) != 0xF) {
+        chip.registers[Vx(opcode)] = sum;
+    }
 
     chip.pc += 2;
 }
@@ -168,9 +186,18 @@ void SHR_Vx(chip8 &chip, uint16_t opcode) {
     // 8xy6
     // Set Vx = Vx SHR 1
 
-    chip.registers[0xF] = (chip.registers[Vx(opcode)] & 0x1);
+    uint8_t x = chip.registers[Vx(opcode)];
+    uint8_t y = chip.registers[Vy(opcode)];
 
-    chip.registers[Vx(opcode)] >>= 1;
+    chip.registers[Vx(opcode)] = y;
+    
+    chip.registers[0xF] = (y & 0x1);
+
+    uint8_t result = y >> 1;
+
+    if (Vx(opcode) != 0xF) {
+        chip.registers[Vx(opcode)] = result;
+    }
 
     chip.pc += 2;
 
@@ -180,13 +207,20 @@ void SUBN_Vx_Vy(chip8 &chip, uint16_t opcode) {
     // 8xy7
     // Set Vx = Vy - Vx, set VF = NOT borrow
 
-    if (chip.registers[Vx(opcode)] < chip.registers[Vy(opcode)]) {
-        chip.registers[0xF] = 1;
-    } else {
+    uint8_t x = chip.registers[Vx(opcode)];
+    uint8_t y = chip.registers[Vy(opcode)];
+
+    if (x > y) {
         chip.registers[0xF] = 0;
+    } else {
+        chip.registers[0xF] = 1;
     }
 
-    chip.registers[Vx(opcode)] = chip.registers[Vy(opcode)] - chip.registers[Vx(opcode)];
+    uint8_t result = y - x; 
+
+    if (Vx(opcode) != 0xF) {
+        chip.registers[Vx(opcode)] = result;
+    }
 
     chip.pc += 2;
 }
@@ -195,9 +229,18 @@ void SHL_Vx(chip8 &chip, uint16_t opcode) {
     // 8xyE
     // Set Vx = Vx SHL 2
 
-    chip.registers[0xF] = (chip.registers[Vx(opcode)] & 0x80) >> 7;
+    uint8_t x = chip.registers[Vx(opcode)];
+    uint8_t y = chip.registers[Vy(opcode)];
 
-    chip.registers[Vx(opcode)] <<= 1;
+    chip.registers[Vx(opcode)] = y;
+
+    chip.registers[0xF] = (y & 0x80) >> 7;
+
+    uint8_t result = y << 1;
+
+    if (Vx(opcode) != 0xF) {
+        chip.registers[Vx(opcode)] = result;
+    }
 
     chip.pc += 2;
 }
