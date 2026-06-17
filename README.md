@@ -1,3 +1,7 @@
+<div style="text-align: right;">
+  <a href="README.md">English</a> | <a href="README.pt.md">Português</a>
+</div>
+
 # Chip-8 Emulator
 
 A C++ implementation of a CHIP-8 emulator for the classic 1970s virtual machine. This project serves as a practical exploration of computer architecture and low-level programming.
@@ -11,6 +15,18 @@ This emulator was built with two primary learning goals in mind:
 2. **Understanding Computer Architecture**: By implementing an emulator from scratch, I gained deeper insights into how processors work at a fundamental level. The CHIP-8 virtual machine serves as an ideal educational platform—simple enough to be comprehensible, yet complex enough to cover the essential concepts of CPU design.
 
 The CHIP-8 is a virtual machine from the 1970s, originally designed to make games more portable across different platforms. Its simplicity makes it an excellent subject for learning emulation principles.
+
+## Project Architecture
+
+This emulator is structured as a simple, modular CHIP-8 system with these core components:
+
+- **CPU / Opcode Engine**: Implements the CHIP-8 fetch-decode-execute loop, reads 2-byte opcodes from memory, and performs register, stack, timer, input, and display operations.
+- **Memory & Registers**: Stores the 4K CHIP-8 address space, including the interpreter area, loaded ROM data, general-purpose V registers, index register, program counter, stack pointer, and delay/sound timers.
+- **Graphics System**: Uses a 64x32 monochrome frame buffer to render sprites and screen updates. SDL3 is used for window creation, scaling, and presenting the display to the user.
+- **Input / Keypad Handling**: Maps host keyboard events to the CHIP-8 16-key keypad so programs can detect key presses and releases.
+- **Platform Abstraction**: Keeps SDL3-specific window, audio, and timing code separate from CPU logic, making the emulator core easier to understand and maintain.
+
+Together, these pieces form a classic CHIP-8 emulator architecture: the CPU executes instructions from memory, updates state and timers, the graphics system renders screen changes, and input/state are communicated through a clean platform layer.
 
 ## What I Learned
 

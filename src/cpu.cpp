@@ -107,8 +107,4 @@ void chip8::loadGame(const char* filename) {
 
 }
 
-void chip8::setKeys() {
-    // Update keypad state
-}
-
 #endif // CPU_CPP
